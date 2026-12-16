@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>생도 국외여행 보고서</title>
+<meta name="description" content="생도 국외여행 허가서·계획서 구글폼 답안을 정해진 표기 형식으로 자동 작성해 주는 도우미">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f8,#070f26);--band:#0b1f4b;--panel:light-dark(#fff,#0f1d42);--ink:light-dark(#111827,#e8ecf6);--mute:light-dark(#5b6478,#9aa6c4);--line:light-dark(#d7dbe5,#24345e);--acc:#e0115f;--pink:light-dark(#fde7ef,#3a1029);--sel:light-dark(#ffd3e3,#5b1739);--fld:light-dark(#fff,#0a1633)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:20px 16px}
+.wrap{max-width:1240px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:clamp(24px,4vw,36px);line-height:1.1;margin:0}
+header .me{color:#c6d0ea;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header .me button{background:transparent;color:#fff;border-color:#3a5291}
+.sync{font-size:13px;color:#9fb0d8}
+.sync.bad{color:#ff8fb6;font-weight:600}
+h2{font-size:20px;margin:0 0 10px}
+main{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.stackv{display:grid;gap:14px}
+section.card{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:16px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--fld);border:1px solid var(--line);border-radius:7px;padding:9px 10px;min-height:44px;width:100%}
+:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 14px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button:disabled{opacity:.6;cursor:wait}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:40px;padding:6px 12px;font-weight:400}
+.chips button[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+/* login */
+.login{min-height:calc(100vh - 80px);display:grid;place-items:center;padding:24px 16px;background:var(--band)}
+.login form,.login .box{background:var(--panel);border-radius:14px;padding:28px;width:min(420px,100%);display:grid;gap:14px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.login h1{color:var(--ink);font-size:30px}
+.login p{margin:0;color:var(--mute)}
+.err{color:var(--acc);font-size:14px;min-height:1em;margin:0}
+/* calendar */
+.cal{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--fld)}
+.cal .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.cal .hd b{font-size:17px}
+.cal .hd button{width:44px;padding:0}
+.cal .gr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.cal .w{font-size:13px;color:var(--mute);padding:4px 0}
+.cal .gr button{min-height:42px;padding:0;border:0;border-radius:6px;background:transparent;font-weight:400;font-size:15px}
+.cal .gr button.in{background:var(--sel);border-radius:0}
+.cal .gr button.s,.cal .gr button.e{background:var(--acc);color:#fff;font-weight:700;border-radius:6px}
+.cal .gr button.t{text-decoration:underline}
+.cal .gr .su{color:#d0243a}.cal .gr .sa{color:#2b5cd6}
+.cal .gr button.s.su,.cal .gr button.e.su,.cal .gr button.s.sa,.cal .gr button.e.sa{color:#fff}
+.range{margin-top:8px;font-weight:600}
+.cr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 130px 44px;gap:6px;margin-bottom:6px}
+.ar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;gap:6px;margin-bottom:6px}
+@media(max-width:560px){.cr{grid-template-columns:minmax(0,1fr) 44px}.cr>:nth-child(2),.cr>:nth-child(3){grid-column:1/-1;order:1}}
+.x{padding:0;width:44px}
+.trip{border-top:4px solid var(--acc)}
+.trip h2{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sub{font-size:15px;margin:16px 0 6px;color:var(--ink)}
+/* answers */
+.ans{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;border-radius:12px}
+@media(max-width:900px){.ans{position:static;max-height:none}}
+.qa{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.qa .q{font-size:13px;color:var(--mute);grid-column:1/-1}
+.qa .v{font-size:16px;font-weight:600;overflow-wrap:anywhere}
+.qa .v.no{color:var(--acc);font-weight:400}
+.qa button{min-height:40px;padding:4px 12px;font-size:14px}
+.qa button.ok{background:var(--band);color:#fff}
+.grp{margin:14px 0 2px;font-weight:700;color:var(--acc)}
+.hist{display:grid;grid-template-columns:110px 100px minmax(0,1fr) 44px;gap:6px;margin-bottom:6px}
+@media(max-width:560px){.hist{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.hist>:nth-child(3){grid-column:1/-1;order:1}}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--band);color:#fff;padding:10px 16px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+a{color:inherit}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>생도 국외여행 보고서</h1><div class="me" id="me"></div></div></header>
+<div id="app"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<datalist id="dl-country"></datalist>
+<datalist id="dl-air"></datalist>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+{
+const OLD_KEY='cadet-trip-form-v2';      // 예전(기기 저장) 버전의 데이터
+const SESS_KEY='trip-report-session';    // 이 기기에서 로그인 유지용
+const CFG=window.TRIP_CONFIG||{};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const today=()=>iso(new Date());
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)};
+
+/* ---------- Supabase 저장소 ---------- */
+const sb=(CFG.supabaseUrl&&CFG.supabaseKey&&window.supabase)?window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey,{auth:{persistSession:false}}):null;
+let DB={cur:null,users:{}};   // users 에는 로그인한 한 명만 들어 있어요
+let SESS=null;                // {id,name,pw}
+try{SESS=JSON.parse(localStorage.getItem(SESS_KEY)||'null')}catch(e){}
+const U=()=>DB.users[DB.cur];
+
+const errMsg=e=>{const m=(e&&e.message)||'';if(/Failed to fetch|NetworkError|Load failed/i.test(m))return '인터넷 연결을 확인해 주세요.';return m||'알 수 없는 오류가 났어요.'};
+async function rpc(fn,args){const{data,error}=await sb.rpc(fn,args);if(error)throw error;return data}
+
+let saveTimer=null,saving=false,dirty=false;
+function setSync(t,bad){const e=$('sync');if(e){e.textContent=t;e.classList.toggle('bad',!!bad)}}
+const save=()=>{dirty=true;setSync('저장 중…');clearTimeout(saveTimer);saveTimer=setTimeout(flush,800)};
+async function flush(){
+ clearTimeout(saveTimer);
+ if(!dirty||!SESS||!U())return;
+ if(saving){saveTimer=setTimeout(flush,400);return}
+ saving=true;dirty=false;
+ try{await rpc('cadet_save',{p_id:SESS.id,p_pw:SESS.pw,p_data:U()});if(!dirty)setSync('저장됨')}
+ catch(e){dirty=true;setSync('저장 실패 · 다시 시도 중',true);saveTimer=setTimeout(flush,5000)}
+ finally{saving=false}
+}
+window.addEventListener('beforeunload',e=>{if(dirty&&SESS){flush();e.preventDefault();e.returnValue=''}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
+
+const COUNTRIES=['일본','중국','대만','베트남','태국','필리핀','싱가포르','말레이시아','인도네시아','몽골','미국','캐나다','호주','뉴질랜드','영국','프랑스','독일','이탈리아','스페인','포르투갈','스위스','오스트리아','체코','헝가리','네덜란드','벨기에','튀르키예','그리스','이집트','홍콩','마카오','괌','하와이'];
+const SPECIAL={'홍콩':'중국(홍콩)','마카오':'중국(마카오)','괌':'미국(괌)','하와이':'미국(하와이)'};
+const LEVELS=['1단계','2단계','3단계','4단계','특별여행주의보','미지정'];
+const PURPOSES=['가족문화여행','문화탐방여행','사관생도 견문확대'];
+const newTrip=()=>({start:'',end:'',view:'',countries:[{c:'',cities:'',lv:'1단계'}],purpose:'',air:[{n:'',p:''}]});
+const newUser=nm=>({name:nm,grade:'',company:'',birth:'',phone:'',hist:[],airbook:{},trips:[newTrip()]});
+const fixUser=(u,nm)=>{u=(u&&typeof u==='object')?u:{};const b=newUser(nm);for(const k in b)if(u[k]==null)u[k]=b[k];u.name=nm;u.hist=Array.isArray(u.hist)?u.hist:[];u.trips=(Array.isArray(u.trips)&&u.trips.length)?u.trips:[newTrip()];return u};
+
+/* ---------- formatting rules from the Google Form ---------- */
+const digits=s=>String(s||'').replace(/\D/g,'');
+const fmtPhone=s=>{const d=digits(s);if(d.startsWith('02'))return d.length>9?`02-${d.slice(2,6)}-${d.slice(6,10)}`:d.length>5?`02-${d.slice(2,5)}-${d.slice(5)}`:d;if(/^1\d{7}$/.test(d))return `${d.slice(0,4)}-${d.slice(4)}`;if(d.length===11)return `${d.slice(0,3)}-${d.slice(3,7)}-${d.slice(7)}`;if(d.length===10)return `${d.slice(0,3)}-${d.slice(3,6)}-${d.slice(6)}`;return String(s||'').trim()};
+const fmtBirth=s=>{const d=pd(s);return d?`${pad(d.getFullYear()%100)}.${pad(d.getMonth()+1)}.${pad(d.getDate())}`:''};
+const nDays=t=>{const a=pd(t.start),b=pd(t.end);return a&&b&&b>=a?Math.round((b-a)/864e5)+1:0};
+const permitPeriod=t=>{const n=nDays(t);if(!n)return '';const f=d=>`${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())}.`;return `${f(pd(t.start))} ~ ${f(pd(t.end))} (${n}일간)`};
+const planPeriod=t=>{const n=nDays(t);if(!n)return '';const f=d=>`‘${pad(d.getFullYear()%100)}. ${d.getMonth()+1}. ${d.getDate()}.`;return `${f(pd(t.start))} ~ ${f(pd(t.end))} (${n-1}박 ${n}일)`};
+const cityList=s=>String(s||'').split(/[,，、/]+/).map(x=>x.trim()).filter(Boolean);
+const normCountry=c=>{c=String(c||'').trim();return SPECIAL[c]||c};
+const cs=t=>t.countries.filter(x=>x.c.trim());
+const permitCountry=t=>cs(t).map(x=>{const c=normCountry(x.c),m=c.match(/^(.+)\((.+)\)$/);if(m)return `${m[1]}(${m[2]}/${x.lv})`;const ci=cityList(x.cities);return `${c}(${ci.length?ci.join(', ')+'/':''}${x.lv})`}).join(', ');
+const planCountry=t=>[...new Set(cs(t).map(x=>normCountry(x.c)))].join(', ');
+const airNames=t=>t.air.filter(a=>a.n.trim()).map(a=>a.n.replace(/\s+/g,'')).join(', ');
+const airPhones=t=>t.air.filter(a=>a.n.trim()).map(a=>fmtPhone(a.p)).join(', ');
+const season=s=>{const d=pd(s);if(!d)return null;const m=d.getMonth()+1,y=d.getFullYear();if(m<=2)return{y:y-1,s:'동계'};if(m===12)return{y,s:'동계'};return{y,s:'하계'}};
+const histStr=h=>{const L=(h||[]).filter(x=>x.y&&x.c.trim()).slice().sort((a,b)=>a.y-b.y||(a.s==='하계'?0:1)-(b.s==='하계'?0:1));return L.length?L.map(x=>`${pad(x.y%100)}-${x.s}(${x.c.split(/[,，]/).map(v=>normCountry(v)).filter(Boolean).join(', ')})`).join(', '):'-'};
+
+/* ---------- setup notice ---------- */
+function setupNeeded(){
+ $('me').innerHTML='';
+ $('app').innerHTML=`<div class="login"><div class="box"><h1>연결 설정 필요</h1>
+ <p>Supabase 연결 정보가 아직 없어요. <code>config.js</code> 파일에 Project URL 과 Publishable 키를 넣어 주세요.</p>
+ <p class="hint">${window.supabase?'':'Supabase 라이브러리를 불러오지 못했어요. 인터넷 연결도 확인해 주세요.'}</p></div></div>`;
+}
+
+/* ---------- login ---------- */
+function login(msg){
+ $('me').innerHTML='';
+ $('app').innerHTML=`<div class="login"><form id="lf">
+ <h1>들어가기</h1>
+ <p>교번, 이름, 비밀번호를 넣으면 어느 기기에서든 지난번에 적은 내용을 불러와요. 처음이면 지금 넣은 비밀번호로 새로 만들어져요.</p>
+ <label>교번<input id="lid" inputmode="numeric" maxlength="7" placeholder="7자리 숫자" autocomplete="username" value="${esc(SESS?.id||'')}"></label>
+ <label>이름<input id="lname" placeholder="예: 이준서" autocomplete="name" value="${esc(SESS?.name||'')}"></label>
+ <label>비밀번호<input id="lpw" type="password" placeholder="4자 이상" autocomplete="current-password"></label>
+ <p class="err" id="lerr">${esc(msg||'')}</p>
+ <button class="pri" id="lgo">시작하기</button>
+ <p class="hint">처음 만든 비밀번호는 다른 기기에서 들어갈 때도 필요해요. 잊어버리지 마세요.</p>
+ </form></div>`;
+ $('lf').onsubmit=async e=>{e.preventDefault();
+  const id=digits($('lid').value),nm=$('lname').value.trim(),pw=$('lpw').value,err=$('lerr'),btn=$('lgo');
+  if(!/^\d{7}$/.test(id)){err.textContent='교번은 7자리 숫자로 넣어 주세요.';return}
+  if(!nm){err.textContent='이름을 넣어 주세요.';return}
+  if(pw.length<4){err.textContent='비밀번호는 4자 이상으로 넣어 주세요.';return}
+  btn.disabled=true;btn.textContent='불러오는 중…';err.textContent='';
+  try{await enter(id,nm,pw)}
+  catch(x){err.textContent=errMsg(x);btn.disabled=false;btn.textContent='시작하기'}
+ };
+ ($('lid').value?$('lpw'):$('lid')).focus();
+}
+
+async function enter(id,nm,pw){
+ const r=await rpc('cadet_login',{p_id:id,p_name:nm,p_pw:pw});
+ let data=r&&r.data,imported=false;
+ const empty=!data||!Object.keys(data).length;
+ if(empty){ // 예전 버전에서 이 기기에 저장해 둔 내용이 있으면 가져와요
+  try{const old=JSON.parse(localStorage.getItem(OLD_KEY)||'null');const ou=old&&old.users&&old.users[id];if(ou&&ou.name===nm){data=ou;imported=true}}catch(e){}
+ }
+ DB={cur:id,users:{[id]:fixUser(data,nm)}};
+ SESS={id,name:nm,pw};
+ try{localStorage.setItem(SESS_KEY,JSON.stringify(SESS))}catch(e){}
+ main();
+ if(empty||imported){save();await flush()}
+ if(imported)toast('이 기기에 있던 예전 기록을 옮겨 왔어요');
+ else if(r&&r.created)toast('새로 만들었어요');
+}
+
+/* ---------- main ---------- */
+function main(){
+ const u=U();
+ $('me').innerHTML=`<span class="sync" id="sync" aria-live="polite">저장됨</span><span>${esc(DB.cur)} ${esc(u.name)} 생도</span><button id="logout">나가기</button>`;
+ $('logout').onclick=async()=>{await flush();try{localStorage.removeItem(SESS_KEY)}catch(e){}SESS={id:SESS.id,name:SESS.name};DB={cur:null,users:{}};login()};
+ $('dl-country').innerHTML=COUNTRIES.map(c=>`<option value="${c}">`).join('');
+ $('app').innerHTML=`<main><div class="cols"><div class="stackv" id="left"></div><aside class="ans"><section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">구글폼 답안</h2><button class="pri" id="cpAll">전체 복사</button></div><p class="hint">구글폼 순서대로 정리했어요. 항목 옆 복사를 눌러 그대로 붙여 넣으면 됩니다.</p><div id="out"></div></section></aside></div></main>`;
+ $('cpAll').onclick=()=>copy(answers().map(x=>x.grp?`\n[${x.grp}]`:`${x.q}: ${x.v||''}`).join('\n').trim(),'전체 복사했어요');
+ drawLeft();
+}
+
+function drawLeft(){
+ const u=U();
+ $('left').innerHTML=`
+ <section class="card"><h2>내 정보</h2>
+ <p class="hint" style="margin:-4px 0 10px">한 번만 넣으면 다음 방학에도, 다른 기기에서도 그대로 남아 있어요.</p>
+ <div class="sub" style="margin-top:0">학년</div><div class="chips" data-k="grade">${['1학년','2학년','3학년','4학년'].map(g=>`<button type="button" aria-pressed="${u.grade===g}" data-v="${g}">${g}</button>`).join('')}</div>
+ <div class="sub">중대</div><div class="chips" data-k="company">${[1,2,3,4,5,6,7,8].map(g=>`<button type="button" aria-pressed="${u.company==g}" data-v="${g}">${g}</button>`).join('')}</div>
+ <div class="g" style="margin-top:12px">
+ <label>생년월일<input type="date" id="birth" value="${esc(u.birth)}"></label>
+ <label>본인 연락처<input id="phone" inputmode="tel" placeholder="010-1234-5678" value="${esc(u.phone)}"></label>
+ </div></section>
+
+ <section class="card"><h2>사적 국외여행 실적</h2>
+ <p class="hint" style="margin:-4px 0 10px">이번 여행 전까지 다녀온 곳. 없으면 비워 두면 "-"로 나가요. 여행을 다녀온 뒤 아래 여행 카드의 "실적에 추가"를 누르면 자동으로 쌓여요.</p>
+ <div id="hist">${u.hist.map((h,i)=>`<div class="hist"><input type="number" data-h="${i}" data-f="y" value="${esc(h.y)}" placeholder="연도" aria-label="연도" min="2015" max="2040"><select data-h="${i}" data-f="s" aria-label="방학">${['하계','동계'].map(s=>`<option ${h.s===s?'selected':''}>${s}</option>`).join('')}</select><input data-h="${i}" data-f="c" value="${esc(h.c)}" placeholder="나라 (쉼표로 구분)" aria-label="나라"><button type="button" class="x" data-hdel="${i}" aria-label="삭제">✕</button></div>`).join('')}</div>
+ <button type="button" id="hadd">실적 한 줄 추가</button>
+ </section>
+ ${u.trips.map((t,i)=>tripCard(t,i)).join('')}
+ <button type="button" id="tadd" class="pri">허가서·계획서 추가 작성 (${u.trips.length+1}번째 여행)</button>`;
+ bindLeft();u.trips.forEach((t,i)=>drawCal(i));renderOut();
+}
+
+function tripCard(t,i){
+ const n=i+1;
+ return `<section class="card trip" data-t="${i}"><h2><span>허가서·계획서 ${n}</span>${U().trips.length>1?`<button type="button" data-tdel="${i}">이 여행 삭제</button>`:''}</h2>
+ <div class="sub" style="margin-top:0">여행 기간 <span class="hint">(대한민국 날짜 기준, 출국일 → 입국일 순서로 누르기)</span></div>
+ <div class="cal" id="cal${i}"></div>
+ <div class="sub">여행국 <span class="hint">(여행 날짜 순서대로)</span></div>
+ <div id="cty${i}">${t.countries.map((c,j)=>`<div class="cr"><input list="dl-country" data-t="${i}" data-c="${j}" data-f="c" value="${esc(c.c)}" placeholder="나라" aria-label="나라"><input data-t="${i}" data-c="${j}" data-f="cities" value="${esc(c.cities)}" placeholder="도시 (쉼표로 구분)" aria-label="도시"><select data-t="${i}" data-c="${j}" data-f="lv" aria-label="여행경보">${LEVELS.map(l=>`<option ${c.lv===l?'selected':''}>${l}</option>`).join('')}</select><button type="button" class="x" data-cdel="${i}-${j}" aria-label="삭제">✕</button></div>`).join('')}</div>
+ <div class="row"><button type="button" data-cadd="${i}">나라 추가</button><a class="hint" href="https://www.0404.go.kr/dev/country.mofa" target="_blank" rel="noopener">여행경보 단계 확인 (외교부 해외안전여행)</a></div>
+ <p class="hint">경보가 해제된 나라는 "미지정". 홍콩·마카오·괌·하와이는 자동으로 중국(홍콩), 미국(괌)처럼 바뀌어요.</p>
+ <div class="sub">여행 목적</div>
+ <div class="chips" data-tp="${i}">${PURPOSES.map(p=>`<button type="button" aria-pressed="${t.purpose===p}" data-v="${p}">${p}</button>`).join('')}</div>
+ <div class="sub">이용 항공사 <span class="hint">(이용 순서대로, 연락처는 대한민국 지사 번호)</span></div>
+ <div>${t.air.map((a,j)=>`<div class="ar"><input list="dl-air" data-t="${i}" data-a="${j}" data-f="n" value="${esc(a.n)}" placeholder="예: 루프트한자독일항공" aria-label="항공사"><input inputmode="tel" data-t="${i}" data-a="${j}" data-f="p" value="${esc(a.p)}" placeholder="예: 02-1234-5678" aria-label="항공사 연락처"><button type="button" class="x" data-adel="${i}-${j}" aria-label="삭제">✕</button></div>`).join('')}</div>
+ <div class="row"><button type="button" data-aadd="${i}">항공사 추가</button></div>
+ <p class="hint">한 번 넣은 항공사 번호는 기억해 두었다가 다음에 이름만 넣으면 자동으로 채워요.</p>
+ <div class="row" style="margin-top:12px"><button type="button" data-hist="${i}">다녀온 뒤: 이 여행을 실적에 추가</button></div>
+ </section>`;
+}
+
+function drawCal(i){
+ const t=U().trips[i];
+ if(!t.view){const b=pd(t.start)||new Date();t.view=iso(new Date(b.getFullYear(),b.getMonth(),1))}
+ const v=pd(t.view),y=v.getFullYear(),m=v.getMonth(),first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate();
+ const s=pd(t.start),e=pd(t.end),td=today();
+ let cells='';for(let k=0;k<first;k++)cells+='<span></span>';
+ for(let d=1;d<=last;d++){const dt=new Date(y,m,d),id=iso(dt),w=dt.getDay();const c=[];if(s&&+dt===+s)c.push('s');if(e&&+dt===+e)c.push('e');if(s&&e&&dt>s&&dt<e)c.push('in');if(id===td)c.push('t');if(w===0)c.push('su');if(w===6)c.push('sa');cells+=`<button type="button" class="${c.join(' ')}" data-d="${id}" aria-label="${y}년 ${m+1}월 ${d}일">${d}</button>`}
+ const n=nDays(t);
+ $('cal'+i).innerHTML=`<div class="hd"><button type="button" data-mv="-1" aria-label="이전 달">‹</button><b>${y}년 ${m+1}월</b><button type="button" data-mv="1" aria-label="다음 달">›</button></div><div class="gr">${'일월화수목금토'.split('').map(w=>`<span class="w">${w}</span>`).join('')}${cells}</div><div class="range">${s?`출국 ${s.getMonth()+1}월 ${s.getDate()}일`:'출국일을 누르세요'}${s?(e?` → 입국 ${e.getMonth()+1}월 ${e.getDate()}일 · ${n-1}박 ${n}일`:' → 입국일을 누르세요'):''}</div>`;
+ $('cal'+i).onclick=ev=>{const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.mv){const nv=new Date(y,m+ +b.dataset.mv,1);t.view=iso(nv);save();drawCal(i);return}
+  const d=b.dataset.d;if(!d)return;
+  if(!t.start||t.end){t.start=d;t.end=''}else if(pd(d)<pd(t.start)){t.start=d}else{t.end=d}
+  save();drawCal(i);renderOut()};
+}
+
+function bindLeft(){
+ const u=U(),L=$('left');
+ L.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,p=b.parentElement.dataset;
+  if(p&&p.k&&d.v){u[p.k]=d.v;save();drawLeft();return}
+  if(p&&p.tp!=null&&d.v){u.trips[+p.tp].purpose=d.v;save();drawLeft();return}
+  if(b.id==='hadd'){const sn=season(today());u.hist.push({y:sn.y,s:sn.s,c:''});save();drawLeft();return}
+  if(d.hdel!=null){u.hist.splice(+d.hdel,1);save();drawLeft();return}
+  if(b.id==='tadd'){u.trips.push(newTrip());save();drawLeft();toast(`${u.trips.length}번째 여행을 추가했어요`);return}
+  if(d.tdel!=null){if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='한 번 더 누르면 삭제';return}u.trips.splice(+d.tdel,1);save();drawLeft();return}
+  if(d.cadd!=null){u.trips[+d.cadd].countries.push({c:'',cities:'',lv:'1단계'});save();drawLeft();return}
+  if(d.cdel){const[i,j]=d.cdel.split('-').map(Number);const c=u.trips[i].countries;c.splice(j,1);if(!c.length)c.push({c:'',cities:'',lv:'1단계'});save();drawLeft();return}
+  if(d.aadd!=null){u.trips[+d.aadd].air.push({n:'',p:''});save();drawLeft();return}
+  if(d.adel){const[i,j]=d.adel.split('-').map(Number);const a=u.trips[i].air;a.splice(j,1);if(!a.length)a.push({n:'',p:''});save();drawLeft();return}
+  if(d.hist!=null){const t=u.trips[+d.hist],sn=season(t.start),names=cs(t).map(x=>normCountry(x.c));if(!sn||!names.length){toast('여행 기간과 여행국을 먼저 넣어 주세요');return}
+   let h=u.hist.find(x=>+x.y===sn.y&&x.s===sn.s);if(!h){h={y:sn.y,s:sn.s,c:''};u.hist.push(h)}
+   const have=h.c.split(/[,，]/).map(x=>normCountry(x)).filter(Boolean);names.forEach(n=>{if(!have.includes(n))have.push(n)});h.c=have.join(', ');save();drawLeft();toast(`${pad(sn.y%100)}-${sn.s} 실적에 추가했어요`);return}
+ };
+ L.oninput=e=>{const x=e.target,d=x.dataset;
+  if(x.id==='birth'||x.id==='phone'){u[x.id]=x.value}
+  else if(d.h!=null){u.hist[+d.h][d.f]=d.f==='y'?+x.value||'':x.value}
+  else if(d.c!=null){u.trips[+d.t].countries[+d.c][d.f]=x.value}
+  else if(d.a!=null){const a=u.trips[+d.t].air[+d.a];a[d.f]=x.value;if(d.f==='n'){const k=x.value.replace(/\s+/g,'');if(u.airbook[k]&&!a.p){a.p=u.airbook[k];x.parentElement.children[1].value=a.p}}}
+  else return;save();renderOut()};
+ L.onchange=e=>{const x=e.target,d=x.dataset;
+  if(x.id==='phone'){u.phone=fmtPhone(x.value);x.value=u.phone}
+  if(d.a!=null&&d.f==='p'){const a=u.trips[+d.t].air[+d.a];a.p=fmtPhone(x.value);x.value=a.p}
+  if(d.a!=null){const a=u.trips[+d.t].air[+d.a];if(a.n.trim()&&a.p)u.airbook[a.n.replace(/\s+/g,'')]=a.p}
+  if(d.c!=null&&d.f==='c'){const c=u.trips[+d.t].countries[+d.c];if(SPECIAL[c.c.trim()]){c.c=SPECIAL[c.c.trim()];x.value=c.c}}
+  $('dl-air').innerHTML=Object.keys(u.airbook).map(k=>`<option value="${esc(k)}">`).join('');
+  save();renderOut()};
+ $('dl-air').innerHTML=Object.keys(u.airbook).map(k=>`<option value="${esc(k)}">`).join('');
+}
+
+function answers(){
+ const u=U(),out=[];
+ u.trips.forEach((t,i)=>{const n=i+1;
+  out.push({grp:`허가서 ${n}`});
+  out.push({q:'중대',v:u.company?String(u.company):''});
+  out.push({q:`학년 (허가서${n})`,v:u.grade});
+  out.push({q:`교번 (허가서${n})`,v:DB.cur});
+  out.push({q:`생년월일 (허가서${n})`,v:fmtBirth(u.birth)});
+  out.push({q:`이름 (허가서${n})`,v:u.name});
+  out.push({q:`사적 국외여행 실적 (허가서${n})`,v:histStr(u.hist)});
+  out.push({q:`여행기간 (허가서${n})`,v:permitPeriod(t)});
+  out.push({q:`여행국 (허가서${n})`,v:permitCountry(t)});
+  out.push({q:`여행목적 (허가서${n})`,v:t.purpose});
+  out.push({grp:`계획서 ${n}`});
+  out.push({q:`여행기간 (계획서${n})`,v:planPeriod(t)});
+  out.push({q:`여행국 (계획서${n})`,v:planCountry(t)});
+  out.push({q:`본인 연락처 (계획서${n})`,v:fmtPhone(u.phone)});
+  out.push({q:`이용 항공사 이름 (계획서${n})`,v:airNames(t)});
+  out.push({q:`항공사 연락처 (계획서${n})`,v:airPhones(t)});
+  out.push({q:'허가서 및 계획서 추가 작성',v:i<u.trips.length-1?'추가 작성 필요':'추가 작성 불필요, 제출'});
+ });
+ return out;
+}
+function renderOut(){
+ const A=answers();
+ $('out').innerHTML=A.map((x,k)=>x.grp?`<div class="grp">${esc(x.grp)}</div>`:`<div class="qa"><span class="q">${esc(x.q)}</span><span class="v ${x.v?'':'no'}">${x.v?esc(x.v):'아직 안 채웠어요'}</span>${x.v?`<button type="button" data-k="${k}">복사</button>`:'<span></span>'}</div>`).join('');
+ $('out').onclick=e=>{const k=e.target.dataset.k;if(k!=null){copy(A[+k].v,'복사했어요');e.target.textContent='복사됨';e.target.classList.add('ok')}};
+}
+async function copy(s,msg){try{await navigator.clipboard.writeText(s);toast(msg)}catch(e){toast('복사가 막혔어요. 글자를 길게 눌러 직접 복사해 주세요')}}
+
+/* ---------- start ---------- */
+(async()=>{
+ if(!sb){setupNeeded();return}
+ if(SESS&&SESS.pw){
+  $('app').innerHTML='<div class="login"><div class="box"><p>불러오는 중…</p></div></div>';
+  try{await enter(SESS.id,SESS.name,SESS.pw)}
+  catch(e){const m=errMsg(e);if(!/인터넷/.test(m)){try{localStorage.removeItem(SESS_KEY)}catch(x){}SESS={id:SESS.id,name:SESS.name}}login(m)}
+ }else login();
+})();
+}
+</script>
+</body>
+</html>
